@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict'),fs=require('fs'),path=require('path'),root=path.join(__dirname,'..');
+const html=fs.readFileSync(path.join(root,'index.html'),'utf8'),css=fs.readFileSync(path.join(root,'styles.css'),'utf8'),app=fs.readFileSync(path.join(root,'app.js'),'utf8');
+['airCanvas','powerButton','soundButton','tempDown','tempUp','targetTemp','roomTemp','humidityValue','fanControl','modeControls','louverHandle','frostOverlay','crackCount'].forEach(id=>assert(html.includes(`id="${id}"`),`missing #${id}`));
+assert((html.match(/data-mode=/g)||[]).length===4,'냉방·제습·송풍·터보 4개 모드가 필요합니다.');
+assert(/pointerdown/.test(app)&&/pointermove/.test(app),'마우스와 터치로 바람 방향을 조절해야 합니다.');
+assert(/requestAnimationFrame/.test(app),'실시간 바람 렌더 루프가 필요합니다.');
+assert(/prefers-reduced-motion/.test(css),'모션 감소 접근성이 필요합니다.');
+assert(html.includes('audio-engine.js')&&html.includes('climate-engine.js'));
+assert(html.includes('rel="icon"'),'favicon 요청이 404를 만들지 않아야 합니다.');
+const mobileDeck=css.match(/@media\(max-width:760px\)\{[\s\S]*?\.control-deck\{([^}]*)\}/);assert(mobileDeck&&/height:18\dpx/.test(mobileDeck[1]),'모바일 리모컨은 바람 영역을 가리지 않도록 180px대로 압축해야 합니다.');
+assert(css.includes('var(--fan,50%)'),'팬 슬라이더 트랙은 실제 팬 단계와 함께 채워져야 합니다.');
+console.log('PASS: cyber AC controls, canvas, modes, sound and accessible motion');

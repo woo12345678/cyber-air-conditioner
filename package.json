@@ -1,0 +1,9 @@
+{
+  "name": "cyber-air-conditioner",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node tests/climate.test.js && node tests/audio.test.js && node tests/ui.test.js",
+    "start": "python3 -m http.server 4174 --bind 127.0.0.1"
+  }
+}

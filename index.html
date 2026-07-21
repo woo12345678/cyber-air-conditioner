@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="폰과 마우스로 바람을 조종하고 화면을 얼리는 쓸모없는 사이버 에어컨.">
+  <title>CYBER/AC — 사이버 에어컨</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307111f'/%3E%3Cpath d='M32 9v46M12 20l40 24M52 20L12 44' stroke='%2373e8ff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=ac1">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><b>CYBER</b><i>/</i><span>AC</span></a>
+    <p>USELESS CLIMATE MACHINE <span>NO.02</span></p>
+    <button id="soundButton" class="sound" type="button" aria-pressed="false"><i>◖</i><span>SOUND OFF</span></button>
+  </header>
+
+  <main class="stage" id="stage">
+    <canvas id="airCanvas" aria-label="사이버 에어컨 바람 시뮬레이션"></canvas>
+    <div class="room-grid" aria-hidden="true"></div>
+
+    <section class="readouts" aria-label="실내 상태">
+      <span>ROOM CLIMATE</span>
+      <strong id="roomTemp">31.0<small>°C</small></strong>
+      <div><b>HUM</b><em id="humidityValue">68%</em></div>
+      <div><b>COMFORT</b><em id="comfortValue">0</em></div>
+    </section>
+
+    <section class="ac-unit" id="acUnit" aria-label="벽걸이 사이버 에어컨">
+      <div class="unit-glow"></div>
+      <div class="unit-shell">
+        <div class="unit-brand">CYBER CLIMATE <i>◆</i></div>
+        <div class="unit-display"><span id="unitMode">COOL</span><b id="unitTemp">22</b><small>°</small></div>
+        <button id="powerButton" class="power on" type="button" aria-pressed="true"><i></i><span>ON</span></button>
+      </div>
+      <div class="vent"><div class="vent-lines"></div><div id="louver" class="louver"></div></div>
+      <button id="louverHandle" class="louver-handle" type="button" aria-label="바람 방향을 드래그해 조절"><i></i></button>
+    </section>
+
+    <div class="air-hint" aria-hidden="true"><b>DRAG AIRFLOW</b><span>루버 링을 움직여 바람을 휘어보세요</span></div>
+
+    <button id="frostOverlay" class="frost-overlay" type="button" aria-label="얼어붙은 화면을 눌러 깨기">
+      <span>SCREEN FROZEN</span><b>TAP TO CRACK</b><em>CRACKS <i id="crackCount">0</i></em>
+    </button>
+
+    <section class="control-deck" aria-label="사이버 에어컨 리모컨">
+      <div class="deck-status">
+        <span>TARGET TEMP</span>
+        <div class="temp-stepper"><button id="tempDown" type="button" aria-label="목표 온도 내리기">−</button><strong id="targetTemp">22<small>°C</small></strong><button id="tempUp" type="button" aria-label="목표 온도 올리기">＋</button></div>
+      </div>
+      <label class="fan-row" for="fanControl"><span><b>FAN SPEED</b><small id="fanLabel">LEVEL 3</small></span><input id="fanControl" type="range" min="1" max="5" value="3"><i>▰▰▰▱▱</i></label>
+      <div id="modeControls" class="modes" aria-label="운전 모드">
+        <button type="button" data-mode="cool" class="active"><i>❄</i><span>COOL</span></button>
+        <button type="button" data-mode="dry"><i>◇</i><span>DRY</span></button>
+        <button type="button" data-mode="fan"><i>≋</i><span>FAN</span></button>
+        <button type="button" data-mode="turbo"><i>↯</i><span>TURBO</span></button>
+      </div>
+      <div class="deck-meta"><span>CHILL SCORE <b id="chillScore">0000</b></span><span id="systemStatus">COOLING ONLINE</span></div>
+    </section>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <script src="climate-engine.js?v=ac1"></script>
+  <script src="audio-engine.js?v=ac1"></script>
+  <script src="app.js?v=ac1"></script>
+</body>
+</html>
